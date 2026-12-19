@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0b0a08" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="D4 Sheet" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Diablo 4 Character Sheet</title>
+    <!-- Apply the saved (or system) light/dark theme before first paint. -->
+    <script>
+      try {
+        var t = localStorage.getItem("d4-sheet-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-DiFlb9u3.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/data-catalog-dwPcfPt0.js">
+    <link rel="modulepreload" crossorigin href="./assets/data-customize-BAe9y3ZS.js">
+    <link rel="modulepreload" crossorigin href="./assets/data-talisman-BXEYSafn.js">
+    <link rel="modulepreload" crossorigin href="./assets/data-skills-CAxZMgQv.js">
+    <link rel="modulepreload" crossorigin href="./assets/data-paragon-D038KP2Z.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CsIQEpak.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

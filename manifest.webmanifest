@@ -1,0 +1,19 @@
+{
+  "background_color": "#0b0a08",
+  "description": "Season 16 Diablo 4 character sheet: gear, customization, Talisman, stats, skills, paragon, saved builds, and where to get every piece. All data stays on this device.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "name": "Diablo 4 Character Sheet",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "D4 Sheet",
+  "start_url": "./",
+  "theme_color": "#0b0a08"
+}
