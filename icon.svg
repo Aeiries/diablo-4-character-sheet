@@ -1,79 +1,115 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Original Diablo-styled app icon: a horned demonic emblem over
-       blackened ember, ringed in aged gold. Drawn for this app; not
-       Blizzard artwork and not the Diablo logo. -->
+  <!-- User-approved app icon (picked from generated pictures,
+       2026-12-31): a tall gothic blood-red "IV" on blackened
+       cracked stone, with a jagged glowing lava rift tearing
+       down the centre behind the letters, its glow rimming them.
+       Recreated by hand as SVG — the GitHub push pipeline for
+       this app carries text files only, so the raster original
+       cannot ship; this vector version matches its composition.
+       Original artwork for this app; not Blizzard artwork. -->
   <defs>
-    <radialGradient id="emberBg" cx="50%" cy="40%" r="75%">
-      <stop offset="0%" stop-color="#571407"/>
-      <stop offset="42%" stop-color="#2a0a06"/>
-      <stop offset="100%" stop-color="#060505"/>
+    <radialGradient id="stoneBg" cx="50%" cy="38%" r="78%">
+      <stop offset="0%" stop-color="#1c1919"/>
+      <stop offset="55%" stop-color="#100e0e"/>
+      <stop offset="100%" stop-color="#050505"/>
     </radialGradient>
-    <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#4b4b54"/>
-      <stop offset="55%" stop-color="#17171b"/>
-      <stop offset="100%" stop-color="#26262d"/>
+    <linearGradient id="lava" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff7a26"/>
+      <stop offset="35%" stop-color="#ff4d12"/>
+      <stop offset="70%" stop-color="#e81e05"/>
+      <stop offset="100%" stop-color="#c11404"/>
     </linearGradient>
-    <linearGradient id="bone" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e9dfc6"/>
-      <stop offset="55%" stop-color="#b3a37f"/>
-      <stop offset="100%" stop-color="#77653f"/>
+    <linearGradient id="letter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8261a"/>
+      <stop offset="45%" stop-color="#c01309"/>
+      <stop offset="100%" stop-color="#8a0a05"/>
     </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#dcb95e"/>
-      <stop offset="100%" stop-color="#7d5f1e"/>
-    </linearGradient>
-    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="14"/>
+    <radialGradient id="vignette" cx="50%" cy="46%" r="72%">
+      <stop offset="62%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.55"/>
+    </radialGradient>
+    <filter id="blur6" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
     </filter>
-    <filter id="soft4" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4"/>
+    <filter id="blur16" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="16"/>
     </filter>
   </defs>
 
-  <rect x="6" y="6" width="500" height="500" rx="88" fill="url(#emberBg)"/>
-  <rect x="6" y="6" width="500" height="500" rx="88" fill="none" stroke="#000000" stroke-width="6"/>
+  <!-- blackened stone -->
+  <rect x="0" y="0" width="512" height="512" fill="url(#stoneBg)"/>
 
-  <!-- ember halo behind the emblem -->
-  <ellipse cx="256" cy="238" rx="168" ry="150" fill="#b3230c" opacity="0.38" filter="url(#soft)"/>
+  <!-- stone facets -->
+  <g stroke="#000000" stroke-width="2">
+    <polygon points="0,0 150,0 128,92 40,120 0,84" fill="#171414"/>
+    <polygon points="150,0 330,0 356,74 268,110 128,92" fill="#0c0a0a"/>
+    <polygon points="330,0 512,0 512,96 420,128 356,74" fill="#141111"/>
+    <polygon points="0,84 40,120 30,226 0,262" fill="#0a0909"/>
+    <polygon points="420,128 512,96 512,238 452,252 398,190" fill="#0d0b0b"/>
+    <polygon points="30,226 96,300 60,420 0,452 0,262" fill="#121010"/>
+    <polygon points="398,190 452,252 470,380 512,420 512,238" fill="#161313"/>
+    <polygon points="60,420 190,398 246,512 84,512 0,452" fill="#0b0a0a"/>
+    <polygon points="246,512 300,430 420,452 512,420 470,512" fill="#100d0d"/>
+    <polygon points="398,190 356,300 300,430 246,512 190,398 96,300 128,92 268,110 356,74" fill="#0e0c0c" stroke="none"/>
+  </g>
 
-  <!-- aged-gold double ring -->
-  <circle cx="256" cy="252" r="208" fill="none" stroke="url(#gold)" stroke-width="10" opacity="0.9"/>
-  <circle cx="256" cy="252" r="189" fill="none" stroke="#6e1410" stroke-width="3" opacity="0.9"/>
+  <!-- thin cracks in the stone -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M40,120 L96,168 L84,238" stroke="#4d0703" stroke-width="3" opacity="0.8"/>
+    <path d="M128,92 L180,140 L172,196" stroke="#5d0a04" stroke-width="2.5" opacity="0.8"/>
+    <path d="M420,128 L386,182 L404,246" stroke="#4d0703" stroke-width="3" opacity="0.8"/>
+    <path d="M452,252 L416,300 L438,366" stroke="#5d0a04" stroke-width="2.5" opacity="0.75"/>
+    <path d="M96,300 L150,330 L142,398" stroke="#4d0703" stroke-width="2.5" opacity="0.8"/>
+    <path d="M30,226 L110,262" stroke="#6e0d05" stroke-width="2" opacity="0.7"/>
+    <path d="M356,74 L330,140" stroke="#6e0d05" stroke-width="2" opacity="0.7"/>
+    <path d="M404,246 L470,286" stroke="#6e0d05" stroke-width="2" opacity="0.6"/>
+    <path d="M180,140 L238,120" stroke="#821106" stroke-width="1.6" opacity="0.65"/>
+    <path d="M84,238 L150,262" stroke="#821106" stroke-width="1.6" opacity="0.6"/>
+    <path d="M416,300 L356,330" stroke="#821106" stroke-width="1.6" opacity="0.6"/>
+  </g>
 
-  <!-- horns (bone) -->
-  <path d="M196 216 C132 190 96 128 108 52 C110 40 122 36 130 46 C158 104 196 142 244 168 C226 186 210 200 196 216 Z"
-        fill="url(#bone)" stroke="#17100a" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M316 216 C380 190 416 128 404 52 C402 40 390 36 382 46 C354 104 316 142 268 168 C286 186 302 200 316 216 Z"
-        fill="url(#bone)" stroke="#17100a" stroke-width="5" stroke-linejoin="round"/>
+  <!-- ember glow pooled at the bottom corners -->
+  <ellipse cx="58" cy="478" rx="96" ry="52" fill="#b3230c" opacity="0.28" filter="url(#blur16)"/>
+  <ellipse cx="458" cy="470" rx="100" ry="56" fill="#b3230c" opacity="0.26" filter="url(#blur16)"/>
 
-  <!-- demonic head (dark iron) -->
-  <path d="M190 176 L322 176 L350 244 L334 336 L286 408 L256 434 L226 408 L178 336 L162 244 Z"
-        fill="url(#iron)" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+  <!-- the rift: wide glow, lava body, white-hot core -->
+  <path d="M283,-4 L268,52 L279,108 L288,160 L261,208 L247,252 L272,296 L240,342 L253,392 L229,438 L244,516 L268,516 L255,438 L279,392 L268,342 L300,296 L277,252 L291,208 L316,160 L305,108 L296,52 L309,-4 Z"
+        fill="#e62e07" opacity="0.5" filter="url(#blur16)"/>
+  <path d="M283,-4 L268,52 L279,108 L288,160 L261,208 L247,252 L272,296 L240,342 L253,392 L229,438 L244,516 L268,516 L255,438 L279,392 L268,342 L300,296 L277,252 L291,208 L316,160 L305,108 L296,52 L309,-4 Z"
+        fill="url(#lava)"/>
+  <path d="M296,-4 L282,52 L292,108 L302,160 L276,208 L262,252 L286,296 L254,342 L266,392 L242,438 L256,516"
+        fill="none" stroke="#ffc46b" stroke-width="7" stroke-linejoin="round" opacity="0.85"/>
+  <path d="M296,-4 L282,52 L292,108 L302,160 L276,208 L262,252 L286,296 L254,342 L266,392 L242,438 L256,516"
+        fill="none" stroke="#fff3cf" stroke-width="3" stroke-linejoin="round"/>
+  <!-- lava branches off the main rift -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M272,296 L322,326 L366,330" stroke="#c21e08" stroke-width="3" opacity="0.75"/>
+    <path d="M262,252 L216,282 L182,288" stroke="#c21e08" stroke-width="2.5" opacity="0.7"/>
+    <path d="M266,392 L312,418 L352,424" stroke="#c21e08" stroke-width="2.5" opacity="0.7"/>
+    <path d="M288,160 L246,132" stroke="#c21e08" stroke-width="2" opacity="0.6"/>
+  </g>
 
-  <!-- brow shadow -->
-  <path d="M186 232 L256 214 L326 232 L322 254 L256 238 L190 254 Z" fill="#0a0a0c" opacity="0.85"/>
+  <!-- glow rimming the letters (blurred red copy behind them) -->
+  <g fill="#ff2d10" opacity="0.55" filter="url(#blur6)">
+    <path d="M92,156 L208,156 L190,176 L168,182 L168,350 L192,356 L210,378 L90,378 L108,356 L132,350 L132,182 L110,176 Z"/>
+    <path d="M226,156 L282,156 L330,292 L378,156 L434,156 L348,392 L330,404 L312,392 Z"/>
+  </g>
 
-  <!-- forehead rune (ember diamond) -->
-  <polygon points="256,186 271,207 256,228 241,207" fill="#ff8a2a" opacity="0.75" filter="url(#soft4)"/>
-  <polygon points="256,190 268,207 256,224 244,207" fill="#ffb347"/>
+  <!-- the IV, tall gothic serif, blood red -->
+  <g fill="url(#letter)" stroke="#570400" stroke-width="2" stroke-linejoin="round">
+    <path d="M92,156 L208,156 L190,176 L168,182 L168,350 L192,356 L210,378 L90,378 L108,356 L132,350 L132,182 L110,176 Z"/>
+    <path d="M226,156 L282,156 L330,292 L378,156 L434,156 L348,392 L330,404 L312,392 Z"/>
+    <!-- flared serif caps on the V -->
+    <path d="M216,154 L292,154 L280,174 L232,174 Z"/>
+    <path d="M368,154 L444,154 L428,174 L380,174 Z"/>
+  </g>
+  <!-- bright rim light on the letters' rift-facing edges -->
+  <g fill="none" stroke="#ff8a5f" stroke-linecap="round">
+    <path d="M170,190 L170,344" stroke-width="3.5" opacity="0.6"/>
+    <path d="M238,178 L318,388" stroke-width="3.5" opacity="0.55"/>
+    <path d="M100,160 L200,160" stroke-width="2.5" opacity="0.5"/>
+    <path d="M382,160 L428,160" stroke-width="2.5" opacity="0.45"/>
+  </g>
 
-  <!-- glowing ember eyes -->
-  <polygon points="206,268 242,258 238,276 210,280" fill="#ff7d1f" opacity="0.8" filter="url(#soft4)"/>
-  <polygon points="306,268 270,258 274,276 302,280" fill="#ff7d1f" opacity="0.8" filter="url(#soft4)"/>
-  <polygon points="206,268 242,258 238,276 210,280" fill="#ffc46b"/>
-  <polygon points="306,268 270,258 274,276 302,280" fill="#ffc46b"/>
-
-  <!-- nose slit -->
-  <polygon points="256,298 245,326 267,326" fill="#08080a"/>
-
-  <!-- mouth and fangs -->
-  <path d="M224 356 L288 356" stroke="#050505" stroke-width="7" stroke-linecap="round"/>
-  <polygon points="234,356 246,356 240,377" fill="#ddd2b8"/>
-  <polygon points="266,356 278,356 272,377" fill="#ddd2b8"/>
-
-  <!-- drifting embers -->
-  <circle cx="148" cy="382" r="4.5" fill="#ff9a3c" opacity="0.85"/>
-  <circle cx="368" cy="362" r="3.5" fill="#ff9a3c" opacity="0.8"/>
-  <circle cx="332" cy="118" r="3" fill="#ff9a3c" opacity="0.7"/>
-  <circle cx="178" cy="112" r="2.5" fill="#ff9a3c" opacity="0.7"/>
+  <rect x="0" y="0" width="512" height="512" fill="url(#vignette)"/>
 </svg>
