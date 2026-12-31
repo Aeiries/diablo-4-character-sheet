@@ -2,7 +2,7 @@
 // Network-first for page loads so a new deploy shows up on the next
 // visit; cache fallback keeps the app opening offline. Static assets
 // are cache-first (their filenames are content-hashed by the build).
-const CACHE = "d4-sheet-v1";
+const CACHE = "d4-sheet-v2";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

@@ -1,5 +1,79 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect x="8" y="8" width="496" height="496" rx="84" fill="#0b0a08"/>
-  <rect x="8" y="8" width="496" height="496" rx="84" fill="none" stroke="#dcb84a" stroke-width="14"/>
-  <path d="M286 44 L118 296 h76 L196 468 L394 204 h-82 L330 44 Z" fill="#dcb84a" stroke="#9a7414" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Original Diablo-styled app icon: a horned demonic emblem over
+       blackened ember, ringed in aged gold. Drawn for this app; not
+       Blizzard artwork and not the Diablo logo. -->
+  <defs>
+    <radialGradient id="emberBg" cx="50%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#571407"/>
+      <stop offset="42%" stop-color="#2a0a06"/>
+      <stop offset="100%" stop-color="#060505"/>
+    </radialGradient>
+    <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4b4b54"/>
+      <stop offset="55%" stop-color="#17171b"/>
+      <stop offset="100%" stop-color="#26262d"/>
+    </linearGradient>
+    <linearGradient id="bone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e9dfc6"/>
+      <stop offset="55%" stop-color="#b3a37f"/>
+      <stop offset="100%" stop-color="#77653f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dcb95e"/>
+      <stop offset="100%" stop-color="#7d5f1e"/>
+    </linearGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="soft4" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <rect x="6" y="6" width="500" height="500" rx="88" fill="url(#emberBg)"/>
+  <rect x="6" y="6" width="500" height="500" rx="88" fill="none" stroke="#000000" stroke-width="6"/>
+
+  <!-- ember halo behind the emblem -->
+  <ellipse cx="256" cy="238" rx="168" ry="150" fill="#b3230c" opacity="0.38" filter="url(#soft)"/>
+
+  <!-- aged-gold double ring -->
+  <circle cx="256" cy="252" r="208" fill="none" stroke="url(#gold)" stroke-width="10" opacity="0.9"/>
+  <circle cx="256" cy="252" r="189" fill="none" stroke="#6e1410" stroke-width="3" opacity="0.9"/>
+
+  <!-- horns (bone) -->
+  <path d="M196 216 C132 190 96 128 108 52 C110 40 122 36 130 46 C158 104 196 142 244 168 C226 186 210 200 196 216 Z"
+        fill="url(#bone)" stroke="#17100a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M316 216 C380 190 416 128 404 52 C402 40 390 36 382 46 C354 104 316 142 268 168 C286 186 302 200 316 216 Z"
+        fill="url(#bone)" stroke="#17100a" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- demonic head (dark iron) -->
+  <path d="M190 176 L322 176 L350 244 L334 336 L286 408 L256 434 L226 408 L178 336 L162 244 Z"
+        fill="url(#iron)" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- brow shadow -->
+  <path d="M186 232 L256 214 L326 232 L322 254 L256 238 L190 254 Z" fill="#0a0a0c" opacity="0.85"/>
+
+  <!-- forehead rune (ember diamond) -->
+  <polygon points="256,186 271,207 256,228 241,207" fill="#ff8a2a" opacity="0.75" filter="url(#soft4)"/>
+  <polygon points="256,190 268,207 256,224 244,207" fill="#ffb347"/>
+
+  <!-- glowing ember eyes -->
+  <polygon points="206,268 242,258 238,276 210,280" fill="#ff7d1f" opacity="0.8" filter="url(#soft4)"/>
+  <polygon points="306,268 270,258 274,276 302,280" fill="#ff7d1f" opacity="0.8" filter="url(#soft4)"/>
+  <polygon points="206,268 242,258 238,276 210,280" fill="#ffc46b"/>
+  <polygon points="306,268 270,258 274,276 302,280" fill="#ffc46b"/>
+
+  <!-- nose slit -->
+  <polygon points="256,298 245,326 267,326" fill="#08080a"/>
+
+  <!-- mouth and fangs -->
+  <path d="M224 356 L288 356" stroke="#050505" stroke-width="7" stroke-linecap="round"/>
+  <polygon points="234,356 246,356 240,377" fill="#ddd2b8"/>
+  <polygon points="266,356 278,356 272,377" fill="#ddd2b8"/>
+
+  <!-- drifting embers -->
+  <circle cx="148" cy="382" r="4.5" fill="#ff9a3c" opacity="0.85"/>
+  <circle cx="368" cy="362" r="3.5" fill="#ff9a3c" opacity="0.8"/>
+  <circle cx="332" cy="118" r="3" fill="#ff9a3c" opacity="0.7"/>
+  <circle cx="178" cy="112" r="2.5" fill="#ff9a3c" opacity="0.7"/>
 </svg>
